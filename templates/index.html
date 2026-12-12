@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Notes</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 600px; margin: 40px auto; padding: 0 20px; }
+        h1 { color: #38bdf8; }
+        form.add-form { display: flex; gap: 10px; margin-bottom: 30px; }
+        input[type="text"] { flex: 1; padding: 12px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #fff; }
+        button { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .btn-save { background: #0284c7; color: white; }
+        .btn-update { background: #10b981; color: white; }
+        .btn-delete { background: #ef4444; color: white; }
+        .note-card { background: #1e293b; padding: 15px; border-radius: 8px; margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
+        .note-card form { display: flex; flex: 1; gap: 8px; margin: 0; }
+    </style>
+</head>
+<body>
+    <h1>Cloud Notes</h1>
+    
+    <form class="add-form" action="/add" method="POST">
+        <input type="text" name="content" placeholder="Write a note..." required>
+        <button type="submit" class="btn-save">Save</button>
+    </form>
+
+    {% for note in notes %}
+    <div class="note-card">
+        <form action="/update/{{ note.id }}" method="POST">
+            <input type="text" name="content" value="{{ note.content }}" required>
+            <button type="submit" class="btn-update">Update</button>
+        </form>
+        <form action="/delete/{{ note.id }}" method="POST" style="flex: 0;">
+            <button type="submit" class="btn-delete">Delete</button>
+        </form>
+    </div>
+    {% else %}
+    <p style="color: #94a3b8;">No notes saved in Firestore yet.</p>
+    {% endfor %}
+</body>
+</html>
